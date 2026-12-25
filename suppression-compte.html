@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Supprimer mon compte et mes données | FreeRiders Morocco</title><style>body{margin:0;background:#f3e9d7;color:#1c2a28;font:17px/1.6 system-ui,sans-serif}header{background:#0b4f4a;color:#fff;padding:22px 20px}header b{font-size:20px}main{max-width:720px;margin:auto;padding:24px 20px 60px}h1{color:#0b4f4a;line-height:1.2}h2{color:#0b4f4a;margin-top:32px;font-size:21px}a{color:#0b4f4a}nav a{color:#fff;margin-right:16px}label{display:block;margin:14px 0 4px;font-weight:600}input{width:100%;box-sizing:border-box;padding:12px;font:inherit;border:1px solid #777;border-radius:6px}button{margin-top:18px;padding:13px 20px;font:inherit;font-weight:600;border:0;border-radius:6px;background:#b3261e;color:#fff;cursor:pointer}button:disabled{opacity:.55}#msg{margin-top:16px;font-weight:600}</style></head>
+<body><header><b>FreeRiders Morocco</b><br><nav><a href="index.html">Confidentialité</a><a href="conditions.html">Conditions</a><a href="suppression-compte.html">Supprimer mon compte</a><a href="securite-enfants.html">Protection des mineurs</a></nav></header>
+<main><h1>Supprimer mon compte et mes données</h1><p>Connecte-toi avec le compte FreeRiders Morocco à supprimer. La suppression est immédiate et définitive.</p>
+<p><b>Effacés :</b> compte, e-mail, profil, moto, annonces, photos, inscriptions.<br><b>Conservés sans ton identité :</b> messages envoyés et sorties partagées avec d'autres membres.</p>
+<form id="f"><label for="e">Adresse e-mail</label><input id="e" type="email" autocomplete="username" required><label for="p">Mot de passe</label><input id="p" type="password" autocomplete="current-password" required><label for="c">Écris SUPPRIMER pour confirmer</label><input id="c" autocomplete="off" required><button id="b">Supprimer définitivement mon compte</button><p id="msg" role="status"></p></form>
+<h2>Accès impossible à ton compte ?</h2><p>Utilise « Mot de passe oublié » dans l'application, ou écris-nous depuis l'adresse e-mail du compte. Nous vérifions que tu en es le propriétaire et répondons sous 30 jours.</p>
+<script>
+const URL_="https://qqkerxyelpvoouqkxifa.supabase.co",KEY="sb_publishable_LIW4mEm5UQQDF2r9dDSeWA_7c4uqfEd",$=i=>document.getElementById(i);
+$("f").onsubmit=async ev=>{ev.preventDefault();const say=t=>$("msg").textContent=t;
+if($("c").value.trim().toUpperCase()!=="SUPPRIMER")return say("Écris SUPPRIMER pour confirmer.");
+$("b").disabled=true;say("Suppression en cours…");
+try{let r=await fetch(URL_+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({email:$("e").value.trim(),password:$("p").value})});
+if(!r.ok){say("E-mail ou mot de passe incorrect.");return}
+const t=(await r.json()).access_token;
+r=await fetch(URL_+"/functions/v1/clever-endpoint",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify({confirm:"SUPPRIMER"})});
+if(!r.ok){say(r.status===409?"Une suppression est déjà en cours.":"Suppression impossible. Réessaie dans quelques minutes ou écris-nous.");return}
+$("f").reset();say("Ton compte a été supprimé.");
+}catch(_){say("Connexion impossible. Vérifie ton accès Internet.")}finally{$("p").value="";$("b").disabled=false}};
+</script><p>Éditeur : Tarik Oulakhdar<br>Contact : <a href="mailto:toulakhdar@gmail.com">toulakhdar@gmail.com</a></p></main></body></html>
